@@ -3,7 +3,7 @@ version: '3'
 services:
   ubuntu:
     container_name: ubuntu
-    image: psyoblade/data-engineer-ubuntu:20.04
+    image: psyoblade/data-engineer-ubuntu:22.04-slim
     stdin_open: true
     tty: true
     restart: always
@@ -20,14 +20,14 @@ services:
         tag: docker.fortune
   fluentd:
     container_name: fluentd
-    image: psyoblade/data-engineer-fluentd:2.2
+    image: psyoblade/data-engineer-fluentd:3.1
     user: root
     stdin_open: true
     tty: true
     ports:
       - 24224:24224
     volumes:
-      - ./fluent.conf:/etc/fluentd/fluent.conf
+      - ./fluent.conf:/fluentd/etc/fluent.conf
     entrypoint: [ "/home/root/fluentd" ]
     working_dir: /home/root
 
